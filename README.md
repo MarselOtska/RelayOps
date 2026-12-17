@@ -82,3 +82,9 @@ This is a local, single-case sandbox with simulated UTC timestamps. It has no li
 ## Author
 
 **[Marsel Otska](https://github.com/MarselOtska)** · [More projects](https://github.com/MarselOtska?tab=repositories)
+
+## Collaboration
+
+Interested in working together or discussing RelayOps? Email [Marsel Otska](mailto:marselotska@gmail.com) at **marselotska@gmail.com** for project ideas, engineering roles or collaboration.
+
+For reproducible bugs and feature requests, [open an issue](https://github.com/MarselOtska/RelayOps/issues/new). Please report security concerns [privately](https://github.com/MarselOtska/RelayOps/security/advisories/new).
