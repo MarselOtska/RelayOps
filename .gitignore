@@ -1,0 +1,12 @@
+node_modules/
+dist/
+bin/
+obj/
+.env*
+*.user
+.DS_Store
+test-results/
+
+# Local planning notes
+/BUILD.md
+/REVIEW.md
