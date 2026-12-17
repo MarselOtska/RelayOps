@@ -1,0 +1,38 @@
+name: Verify RelayOps
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: relayops_demo
+          POSTGRES_PASSWORD: local_ci_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RELAY_DB: Host=localhost;Username=postgres;Password=local_ci_only;Database=relayops_demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: npm install --global pnpm@12.9.1
+      - run: pnpm --dir apps/web install --frozen-lockfile
+      - run: pnpm --dir apps/web build
+      - run: dotnet restore apps/api --locked-mode
+      - run: dotnet build apps/api --no-restore
+      - run: |
+          dotnet run --project apps/api --no-build --no-launch-profile --urls http://localhost:5189 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:5189/ >/dev/null
+          node apps/web/smoke.mjs
+          node apps/web/concurrency.mjs
